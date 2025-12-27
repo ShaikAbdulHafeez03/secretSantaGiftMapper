@@ -192,7 +192,7 @@ export default function App() {
             <button
               onClick={startGame}
               disabled={isShuffling || names.length < 2}
-              className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-lg font-bold py-4 rounded-xl shadow-xl shadow-purple-200 transform transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+              className="w-full bg-linear-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-lg font-bold py-4 rounded-xl shadow-xl shadow-purple-200 transform transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
             >
               {isShuffling ? (
                 <RefreshCw className="w-6 h-6 animate-spin" />
