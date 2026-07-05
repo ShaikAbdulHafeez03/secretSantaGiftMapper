@@ -1,1 +1,156 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+
+  /* Deep evergreen */
+  --color-pine-50: #f0f7f3;
+  --color-pine-100: #d9ece1;
+  --color-pine-200: #b3d9c5;
+  --color-pine-300: #83bfa1;
+  --color-pine-400: #549f7c;
+  --color-pine-500: #35825f;
+  --color-pine-600: #26684b;
+  --color-pine-700: #1e533d;
+  --color-pine-800: #174231;
+  --color-pine-900: #0e3b2e;
+  --color-pine-950: #082019;
+
+  /* Holly berry red */
+  --color-berry-50: #fdf2f3;
+  --color-berry-100: #fbe2e4;
+  --color-berry-200: #f8cace;
+  --color-berry-300: #f2a4ab;
+  --color-berry-400: #e97080;
+  --color-berry-500: #dc4458;
+  --color-berry-600: #c62f45;
+  --color-berry-700: #a62238;
+  --color-berry-800: #8b2034;
+  --color-berry-900: #771f31;
+
+  /* Ribbon gold */
+  --color-gold-100: #faf3dd;
+  --color-gold-200: #f4e4ae;
+  --color-gold-300: #ecd077;
+  --color-gold-400: #e3ba4c;
+  --color-gold-500: #d4a53f;
+  --color-gold-600: #b7842c;
+  --color-gold-700: #926225;
+
+  /* Warm snow */
+  --color-snow-50: #faf8f4;
+  --color-snow-100: #f5f1e9;
+  --color-snow-200: #eae3d5;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-snow-50);
+}
+
+/* ---------- Entrance animations ---------- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.9); }
+  70% { transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.animate-fade-up { animation: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade-in { animation: fade-in 0.4s ease both; }
+.animate-pop-in { animation: pop-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Stagger helpers */
+.stagger > * { animation: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.12s; }
+.stagger > *:nth-child(3) { animation-delay: 0.19s; }
+.stagger > *:nth-child(4) { animation-delay: 0.26s; }
+.stagger > *:nth-child(5) { animation-delay: 0.33s; }
+.stagger > *:nth-child(6) { animation-delay: 0.4s; }
+.stagger > *:nth-child(7) { animation-delay: 0.47s; }
+.stagger > *:nth-child(8) { animation-delay: 0.54s; }
+
+/* ---------- Gift reveal ---------- */
+@keyframes gift-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-6deg); }
+  40% { transform: rotate(6deg); }
+  60% { transform: rotate(-4deg); }
+  80% { transform: rotate(4deg); }
+}
+.animate-gift-wiggle { animation: gift-wiggle 1.6s ease-in-out infinite; }
+
+@keyframes reveal-burst {
+  0% { opacity: 0; transform: scale(0.3) rotate(-8deg); }
+  60% { transform: scale(1.08) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+.animate-reveal-burst { animation: reveal-burst 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 165, 63, 0.35); }
+  50% { box-shadow: 0 0 0 14px rgba(212, 165, 63, 0); }
+}
+.animate-glow-pulse { animation: glow-pulse 2.2s ease-in-out infinite; }
+
+/* Subtle breathing for waiting states */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+.animate-breathe { animation: breathe 2.4s ease-in-out infinite; }
+
+/* ---------- Snowfall ---------- */
+.snowflake {
+  position: absolute;
+  top: -8%;
+  color: #fff;
+  pointer-events: none;
+  user-select: none;
+  animation: snow-fall linear infinite;
+}
+@keyframes snow-fall {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  8% { opacity: var(--flake-opacity, 0.8); }
+  90% { opacity: var(--flake-opacity, 0.8); }
+  100% {
+    transform: translateY(110vh) translateX(var(--flake-drift, 20px)) rotate(340deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- Misc ---------- */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #ede8dd 25%, #f7f3ea 50%, #ede8dd 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+.card-lift {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -12px rgba(14, 59, 46, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .snowflake { display: none; }
+}

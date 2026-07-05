@@ -1,18 +1,56 @@
-# React + Vite
+# 🎁 SantaSwap
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A free Secret Santa organizer with **QR-code invites**, **host approval**, and **truly private name draws** — nobody (not even the host) can see anyone else's match.
 
-Currently, two official plugins are available:
+## Two ways to play
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 🎄 Event mode (everyone on their own phone)
 
-## React Compiler
+1. **Create an event** — name it, set a gift budget, exchange date, and notes. No account needed. You can join your own event as a participant too.
+2. **Share the QR code** — the dashboard shows a QR code, a short join code (e.g. `XK4P9M`), and a shareable link. People scan or tap, enter their name and an optional wishlist.
+3. **Approve the guest list** — everyone who joins appears in your pending list. Approve real participants, remove duplicates or gate-crashers. The list updates live.
+4. **Draw names** — one tap locks the event and secretly assigns matches (guaranteed nobody draws themselves). Each participant's page updates automatically and they tap a gift box 🎁 to privately reveal their match, along with the wishlist, budget, and date.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+Assignments are generated server-side and each person can only ever fetch their own — the host has no way to peek, so they can play too.
 
-Note: This will impact Vite dev & build performances.
+### ⚡ Quick Draw mode (one phone, offline)
 
-## Expanding the ESLint configuration
+Everyone's in the same room? Add all the names on one phone, then pass it around. Each person taps "I'm ___", privately sees their match, hides it, and passes on. Nothing is stored and nothing leaves the device.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tech stack
+
+- **React 19** + **Vite 7** + **Tailwind CSS 4** (with the React Compiler)
+- **React Router** for pages, **qrcode.react** for QR codes, **canvas-confetti** for celebrations
+- **Supabase (Postgres)** as the backend — tables are fully locked down with RLS and all access goes through `SECURITY DEFINER` RPC functions keyed by secret tokens:
+  - hosts hold a `host_token` (kept in their browser's localStorage)
+  - participants hold their own `participant_token`
+  - `get_my_view(token)` returns only *your* assignment; there is no API that lists assignments
+- The draw uses a random single-cycle permutation, so a self-match is impossible.
+
+## Running locally
+
+```bash
+npm install
+npm run dev
+```
+
+The app ships pointing at a hosted Supabase project (the publishable key in
+`src/lib/supabase.js` is safe to expose). To use your own project, apply
+`supabase/migrations/20260705_santaswap_core.sql` via the Supabase dashboard or CLI and set:
+
+```
+VITE_SUPABASE_URL=https://<your-project>.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+```
+
+## Deploying
+
+Any static host works. `vercel.json` is included so SPA routes (e.g. `/e/CODE`) resolve on
+Vercel. After deploying, update the canonical URL in `index.html`, `public/robots.txt`,
+and `public/sitemap.xml` to your real domain (currently a `santaswap.app` placeholder).
+
+## SEO
+
+- Full meta/Open Graph/Twitter tags plus `WebApplication` and `FAQPage` JSON-LD in `index.html`
+- Per-route titles and descriptions via `usePageMeta`
+- `robots.txt` keeps crawlers out of private event pages; `sitemap.xml` covers the public ones

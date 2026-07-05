@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+# Event pages are private/ephemeral — keep crawlers on the marketing pages
+Disallow: /e/
+Disallow: /host/
+
+Sitemap: https://santaswap.app/sitemap.xml
