@@ -1,15 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Gift } from "lucide-react";
+import BrandMark from "./BrandMark";
 
 export function Header() {
   return (
     <header className="relative z-10">
       <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 group">
-          <span className="p-2 bg-berry-600 rounded-xl shadow-lg shadow-berry-600/30 group-hover:rotate-[-8deg] transition-transform duration-300">
-            <Gift className="w-5 h-5 text-white" />
-          </span>
+        <Link to="/" className="flex items-center gap-2.5 group">
+          <BrandMark className="w-9 h-9 group-hover:rotate-[-8deg] transition-transform duration-300 drop-shadow-sm" />
           <span className="font-display font-black text-xl text-pine-950 tracking-tight">
             Santa<span className="text-berry-600">Swap</span>
           </span>

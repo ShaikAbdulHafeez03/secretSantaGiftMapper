@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 80" width="340" height="80">
+  <g transform="translate(8,8)">
+  <rect x="8" y="24" width="48" height="34" rx="6" fill="#e8503f"></rect>
+  <rect x="8" y="18" width="48" height="14" rx="6" fill="#f2695a"></rect>
+  <rect x="28" y="18" width="8" height="40" fill="#ffe9c9"></rect>
+  <circle cx="24" cy="12" r="7" fill="none" stroke="#ffe9c9" stroke-width="5"></circle>
+  <circle cx="40" cy="12" r="7" fill="none" stroke="#ffe9c9" stroke-width="5"></circle></g>
+  <text x="88" y="55" font-size="40" fill="#fdf6ea">Santa Swap</text>
+</svg>

@@ -43,6 +43,20 @@ VITE_SUPABASE_URL=https://<your-project>.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 ```
 
+## Installable app (PWA)
+
+SantaSwap is a full PWA: on a deployed HTTPS site, Chrome/Edge show an **Install app**
+option (desktop omnibox icon / Android install banner) instead of just "Add to Home
+Screen", complete with the SantaSwap gift logo, splash screen, and app shortcuts
+(Host an Event / Quick Draw). The service worker precaches the app shell so it loads
+instantly and Quick Draw works offline.
+
+Icons are generated from an inline SVG — tweak the art in `scripts/generate-icons.mjs`
+and run `node scripts/generate-icons.mjs` to regenerate `public/icons/`.
+
+> The install prompt only appears over **HTTPS** (or localhost) — it won't show on a
+> plain `http://` LAN address.
+
 ## Deploying
 
 Any static host works. `vercel.json` is included so SPA routes (e.g. `/e/CODE`) resolve on
